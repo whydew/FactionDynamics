@@ -150,6 +150,10 @@ namespace FactionDynamics
             {
                 if (f == null || f.IsPlayer) continue;
 
+                // Never-raid factions (FactionDef.raidsForbidden) pass CandidateFactions, which doesn't
+                // check the flag; vanilla only drops them later in PawnGroupMakerUtility.UsableFactions.
+                if (f.def.raidsForbidden) continue;
+
                 // The bug this guards against: a faction can pass the "could raid" checks and still
                 // have no pawn group makers for a combat group, which makes the raid fail outright.
                 if (!PawnGroupMakerUtility.CanGenerateAnyNormalGroup(f, parms.points)) continue;
