@@ -1,6 +1,6 @@
 # Faction Dynamics — Diplomacy and War
 
-RimWorld **1.6** · Harmony · built for **RimWorld Multiplayer** (`rwmt.Multiplayer`) from the ground up
+RimWorld **1.7** · Harmony · built for **RimWorld Multiplayer** (`rwmt.Multiplayer`) from the ground up
 Package ID `matt.factiondynamics` · no hard dependencies beyond Harmony
 
 This is the **v1.0 core** of the design in `../FactionDynamics/DESIGN.md` (design doc lives one folder up as
@@ -185,14 +185,14 @@ cd Source
 dotnet build -c Release
 ```
 
-Paths at the top of `FactionDynamics.csproj` point at a standard Steam install and the Harmony workshop mod;
-override on the command line if yours differ:
+Targets RimWorld 1.7 (.NET 10): game references come from the `Krafs.Rimworld.Ref` NuGet package, and Harmony
+from the Harmony workshop mod's `1.7` folder. Override the Harmony path on the command line if yours differs:
 
 ```
-dotnet build -c Release -p:RimWorldManaged="...\RimWorldWin64_Data\Managed" -p:HarmonyDll="...\0Harmony.dll"
+dotnet build -c Release -p:HarmonyDll="...\0Harmony.dll"
 ```
 
-`0MultiplayerAPI.dll` is referenced compile-time-only (`Private=false`) from `..\..\RimworldMP\Assemblies\`,
+`0MultiplayerAPI.dll` is referenced compile-time-only (`Private=false`) from `..\..\Multiplayer\Assemblies\`,
 matching the layout of your mods folder. Output goes straight to `Assemblies/FactionDynamics.dll`.
 
 ---
@@ -200,7 +200,7 @@ matching the layout of your mods folder. Output goes straight to `Assemblies/Fac
 ## Testing checklist
 
 Nothing here has been run in-game yet — the code compiles clean and every def reference, XML field name and
-API signature was verified against your actual 1.6 assembly and def files, but that is not the same as
+API signature was verified against your actual 1.6 assembly (and recompiled against 1.7) and def files, but that is not the same as
 playing it. Suggested order:
 
 **Singleplayer smoke test**

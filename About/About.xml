@@ -5,7 +5,7 @@
   <packageId>matt.factiondynamics</packageId>
   <modVersion>1.0.0</modVersion>
   <supportedVersions>
-    <li>1.6</li>
+    <li>1.7</li>
   </supportedVersions>
   <description>A living world map. Faction settlements are founded, grow, and collapse over time; raids come from a real place on the map and are more likely from neighbours who live nearby; and raiders show up with a reason - hungry factions come for your food and leave once they have it, wronged factions come for revenge and fight to the end.
 
